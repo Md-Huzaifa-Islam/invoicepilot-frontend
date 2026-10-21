@@ -11,7 +11,10 @@ const theme = process.env.THEME ?? 'light';
 const suffix = theme === 'dark' ? '-dark' : '';
 
 const browser = await chromium.launch();
-const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: theme });
+const context = await browser.newContext({
+  viewport: { width: 1440, height: 900 },
+  colorScheme: theme,
+});
 const page = await context.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
@@ -44,7 +47,13 @@ if (theme === 'light' && process.env.SKIP_SEND !== '1') {
   await page.getByLabel('From').fill('ap-forwarding@invoicepilot.dev');
   const boxes = page.locator('form input[type=checkbox]');
   for (let i = 0; i < (await boxes.count()); i++) await boxes.nth(i).check();
-  await page.getByLabel('Other attachments (any type)').setInputFiles({ name: 'cover-letter.docx', mimeType: 'application/octet-stream', buffer: Buffer.from('docx') });
+  await page
+    .getByLabel('Other attachments (any type)')
+    .setInputFiles({
+      name: 'cover-letter.docx',
+      mimeType: 'application/octet-stream',
+      buffer: Buffer.from('docx'),
+    });
   await page.getByRole('button', { name: 'Send e-mail' }).click();
   await page.waitForTimeout(30_000);
 }
@@ -58,7 +67,10 @@ await shot('inbox');
 const highlight = async (label) => {
   await page.getByText(label, { exact: true }).click();
   await page.waitForTimeout(800);
-  await page.locator('[role=tabpanel]').first().evaluate((el) => el.scrollTo(0, 0));
+  await page
+    .locator('[role=tabpanel]')
+    .first()
+    .evaluate((el) => el.scrollTo(0, 0));
 };
 await openInvoice('Bluepeak');
 await highlight('Bank account');
