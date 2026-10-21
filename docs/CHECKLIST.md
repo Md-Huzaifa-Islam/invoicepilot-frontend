@@ -17,4 +17,4 @@ Legend: `[ ]` pending · `[~]` in progress · `[x]` done & verified.
 - [x] /workflows: n8n workflows, editor links, last 20 executions; /exports log
 - [x] Unit tests (review logic, formatting), Playwright flow (upload → fix → approve → CSV)
 - [x] README with screenshots
-- [ ] Clean-room run from fresh clones
+- [x] Clean-room run from fresh clones
